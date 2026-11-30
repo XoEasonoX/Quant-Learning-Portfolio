@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-11-28**
+**最後更新：2026-11-30**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -19,7 +19,7 @@
 
 ## LeetCode
 ### 已確認 AC
-#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901。
+#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994。
 
 ### 重要概念 / 近期題目
 - #496 Next Greater Element I：Monotonic Stack；遇到更大元素時 pop 並建立對應，未解者為 -1。
@@ -29,7 +29,7 @@
 - #543：postorder 高度，left + right 計算直徑。
 - #110：O(n) bottom-up，-1 sentinel 判斷失衡。
 - #257：路徑累積與 leaf result；spaced review 只依使用者明確指定安排。
-- #901 Online Stock Span（2026-11-27）：AC，提示引導完成；理解 stack 儲存 (price, span)，遇到小於或等於當前價格時 pop 並吸收其 span，再 push (price, span)。記為 guided completion / solution understood，不視為完全獨立完成。
+- #901 Online Stock Span（2026-11-27）：AC，提示引導完成；理解 stack 儲存 (price, span)，遇到小於或等於當前價格時 pop 並吸收其 span，再 push (price, span)。記為 guided completion / solution understood，不視為完全獨立完成。\n- #994 Rotting Oranges（2026-11-30）：AC（307/307），逐步引導完成。理解 Multi-source BFS、Queue/FIFO、二維座標、四方向、boundary check、感染狀態 (1→2)、fresh count、分層輪次（size=len(queue)）、時間計數、不可達判斷。採用 time=-1、while queue、每輪結束 time+=1、最後 fresh==0 return time else -1 的寫法通過。guided completion，非 independent solve。認識 collections.deque：append / popleft；理解 deque 對 Queue 前端操作效率優於 list pop(0)，本題實作仍使用 list。
 
 ### 複習與教學原則
 - 待複習佇列只由使用者明確指定；不自行添加。
@@ -38,7 +38,7 @@
 - AC不代表能完全無提示重現；重要能力註明獨立／提示後／解答後理解。
 
 ### 下一步
-- LeetCode：安排適合的新題；review 只依使用者明確指定的佇列。
+- LeetCode：下次安排適合的新題，先不重做 #994；BFS/Queue概念可在後續新題自然使用。review 只依使用者明確指定的佇列。
 
 ## Pandas / Data Analysis
 已學：
@@ -91,4 +91,12 @@
 - 今日 LeetCode：開始 #994 Rotting Oranges（Medium），接觸 BFS / Multi-source BFS 概念。
 - 理解：腐爛橘子會同時感染相鄰新鮮橘子，因此以分鐘分層擴散；Queue/FIFO 用來維持 BFS 層次順序。
 - 今日進度：尚未完成題目，也未 AC。開始理解 Queue、座標與四方向鄰居，但仍覺得整體題型較難；記錄為初步概念接觸，非完成。
-- 下次起點：從 #994 繼續，先回顧 BFS 分層與 Queue，再逐步完成四方向檢查、分鐘計數與 fresh oranges 判斷；採小步驟提示，不直接要求獨立 AC。
+- 下次起點：LeetCode 新題；不立即重做 #994。BFS/Queue概念可在後續新題延續，複習題仍只依使用者明確指定。
+
+
+## Session Log（2026-11-30）
+- LeetCode #994 Rotting Oranges 完成並 AC（307/307）。
+- 逐步引導後自行整合 Multi-source BFS：初始化所有腐爛橘子 Queue、fresh 計數、四方向探索、合法邊界檢查、感染後即時標記 2 並入 Queue、以固定 size 分輪處理，fresh 減少與分鐘計數。
+- 使用 time=-1 起始、while queue、每輪 time+=1，最後 fresh==0 回傳 time 否則 -1 的方案，確認通過。
+- 此次為 guided completion，不記為 independent solve。今日接觸 collections.deque、append、popleft，了解 popleft 相較 list pop(0) 的效率優勢；本題實作仍使用 list。
+- 下次起點：LeetCode 新題；不立即重做 #994。
