@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-11-30**
+**最後更新：2026-12-01**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -100,3 +100,11 @@
 - 使用 time=-1 起始、while queue、每輪 time+=1，最後 fresh==0 回傳 time 否則 -1 的方案，確認通過。
 - 此次為 guided completion，不記為 independent solve。今日接觸 collections.deque、append、popleft，了解 popleft 相較 list pop(0) 的效率優勢；本題實作仍使用 list。
 - 下次起點：LeetCode 新題；不立即重做 #994。
+
+
+## Session Log（2026-12-01）
+- 開始 LeetCode #200 Number of Islands（Medium），尚未完成／AC。
+- 初步建立 Python 程式框架，使用 `collections.deque`、取得 grid 列欄數與四方向 `direction` 陣列。
+- 目前思考進度：嘗試先將陸地座標加入 Queue 並計數，已指出應在掃描時遇到未探索陸地才計為新島、探索該連通區域；需避免一開始將所有陸地全塞 Queue。
+- 已討論座標方向更新概念：保留原座標 `(x,y)`，以方向偏移 `(dx,dy)` 產生鄰居座標 `(nx,ny)`，不直接覆寫原座標。
+- 今晚停止時程式仍未完成。下次從 #200 接續，先處理掃描遇到陸地的判斷、Queue 初始化與探索過程、visited／修改 grid 的方式，逐步引導；不記為 AC 或獨立完成。
