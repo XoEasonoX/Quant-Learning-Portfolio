@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-01**
+**最後更新：2026-12-02**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -19,7 +19,7 @@
 
 ## LeetCode
 ### 已確認 AC
-#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994。
+#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200。
 
 ### 重要概念 / 近期題目
 - #496 Next Greater Element I：Monotonic Stack；遇到更大元素時 pop 並建立對應，未解者為 -1。
@@ -29,7 +29,7 @@
 - #543：postorder 高度，left + right 計算直徑。
 - #110：O(n) bottom-up，-1 sentinel 判斷失衡。
 - #257：路徑累積與 leaf result；spaced review 只依使用者明確指定安排。
-- #901 Online Stock Span（2026-11-27）：AC，提示引導完成；理解 stack 儲存 (price, span)，遇到小於或等於當前價格時 pop 並吸收其 span，再 push (price, span)。記為 guided completion / solution understood，不視為完全獨立完成。\n- #994 Rotting Oranges（2026-11-30）：AC（307/307），逐步引導完成。理解 Multi-source BFS、Queue/FIFO、二維座標、四方向、boundary check、感染狀態 (1→2)、fresh count、分層輪次（size=len(queue)）、時間計數、不可達判斷。採用 time=-1、while queue、每輪結束 time+=1、最後 fresh==0 return time else -1 的寫法通過。guided completion，非 independent solve。認識 collections.deque：append / popleft；理解 deque 對 Queue 前端操作效率優於 list pop(0)，本題實作仍使用 list。
+- #901 Online Stock Span（2026-11-27）：AC，提示引導完成；理解 stack 儲存 (price, span)，遇到小於或等於當前價格時 pop 並吸收其 span，再 push (price, span)。記為 guided completion / solution understood，不視為完全獨立完成。\n- #200 Number of Islands（2026-12-02）：AC（使用者回報全部測資通過），guided completion。以雙層 for 找未探索陸地，發現新島時 island += 1；Queue BFS 探索上下左右相連陸地，入隊時將 grid 標記為 `"0"` 避免重複加入；使用 `collections.deque` / `popleft()`、四方向偏移 `(dx,dy)` 計算 `(nx,ny)` 並檢查邊界。經逐步提問建立架構，使用者自行完成程式並通過全部測資。\n- #994 Rotting Oranges（2026-11-30）：AC（307/307），逐步引導完成。理解 Multi-source BFS、Queue/FIFO、二維座標、四方向、boundary check、感染狀態 (1→2)、fresh count、分層輪次（size=len(queue)）、時間計數、不可達判斷。採用 time=-1、while queue、每輪結束 time+=1、最後 fresh==0 return time else -1 的寫法通過。guided completion，非 independent solve。認識 collections.deque：append / popleft；理解 deque 對 Queue 前端操作效率優於 list pop(0)，本題實作仍使用 list。
 
 ### 複習與教學原則
 - 待複習佇列只由使用者明確指定；不自行添加。
@@ -108,3 +108,10 @@
 - 目前思考進度：嘗試先將陸地座標加入 Queue 並計數，已指出應在掃描時遇到未探索陸地才計為新島、探索該連通區域；需避免一開始將所有陸地全塞 Queue。
 - 已討論座標方向更新概念：保留原座標 `(x,y)`，以方向偏移 `(dx,dy)` 產生鄰居座標 `(nx,ny)`，不直接覆寫原座標。
 - 今晚停止時程式仍未完成。下次從 #200 接續，先處理掃描遇到陸地的判斷、Queue 初始化與探索過程、visited／修改 grid 的方式，逐步引導；不記為 AC 或獨立完成。
+
+
+## Session Log（2026-12-02）
+- LeetCode #200 Number of Islands 完成並 AC；使用者確認全部測資通過。
+- 此題為 guided completion：經逐步提問與局部提示，使用者自行組合雙層掃描、島嶼計數、Queue BFS、四方向鄰居、邊界檢查，以及入隊時將陸地標記為 `"0"` 避免重複探索。
+- 核心理解：只有外層掃描遇到尚未探索的陸地時才增加島嶼數；BFS 找到的相鄰陸地屬於同一座島，不增加計數。
+- 下次起點：LeetCode 接續新題，不立即重寫 #200；可在後續題目自然延續 Grid / BFS / Queue 概念。複習仍只依使用者明確指定。
