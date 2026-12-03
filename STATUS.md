@@ -18,8 +18,13 @@
 6. Quant Finance：市場、投資組合理論、資產定價、風險、研究、Backtesting、Execution、Automated Trading。
 
 ## LeetCode
+### 目前狀態（2026-12-03）
+- 最新完成：#463 Island Perimeter，AC（5834/5834），提示修正後完成。
+- 最近連續學習：#994 Rotting Oranges → #200 Number of Islands → #463 Island Perimeter；均已 AC，完成方式依各題紀錄區分。
+- 下一次：新 LeetCode 題目；不立即重做上述題目。複習只依使用者明確指定。
+
 ### 已確認 AC
-#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200。
+#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463。
 
 ### 重要概念 / 近期題目
 - #496 Next Greater Element I：Monotonic Stack；遇到更大元素時 pop 並建立對應，未解者為 -1。
@@ -29,7 +34,10 @@
 - #543：postorder 高度，left + right 計算直徑。
 - #110：O(n) bottom-up，-1 sentinel 判斷失衡。
 - #257：路徑累積與 leaf result；spaced review 只依使用者明確指定安排。
-- #901 Online Stock Span（2026-11-27）：AC，提示引導完成；理解 stack 儲存 (price, span)，遇到小於或等於當前價格時 pop 並吸收其 span，再 push (price, span)。記為 guided completion / solution understood，不視為完全獨立完成。\n- #200 Number of Islands（2026-12-02）：AC（使用者回報全部測資通過），guided completion。以雙層 for 找未探索陸地，發現新島時 island += 1；Queue BFS 探索上下左右相連陸地，入隊時將 grid 標記為 `"0"` 避免重複加入；使用 `collections.deque` / `popleft()`、四方向偏移 `(dx,dy)` 計算 `(nx,ny)` 並檢查邊界。經逐步提問建立架構，使用者自行完成程式並通過全部測資。\n- #994 Rotting Oranges（2026-11-30）：AC（307/307），逐步引導完成。理解 Multi-source BFS、Queue/FIFO、二維座標、四方向、boundary check、感染狀態 (1→2)、fresh count、分層輪次（size=len(queue)）、時間計數、不可達判斷。採用 time=-1、while queue、每輪結束 time+=1、最後 fresh==0 return time else -1 的寫法通過。guided completion，非 independent solve。認識 collections.deque：append / popleft；理解 deque 對 Queue 前端操作效率優於 list pop(0)，本題實作仍使用 list。
+- #463 Island Perimeter（2026-12-03）：AC（5834/5834），提示修正後完成。使用者自行組合 Queue + BFS：先掃描 Grid 將所有陸地座標加入 deque，再逐一檢查四方向；鄰居為水或超出邊界時周長 +1，鄰居為陸地不增加。修正 `leftpop()` 為 `popleft()`，並將字串比較改為整數 `1/0`。Queue + BFS 與雙層 for 直接計算皆為 O(mn)；後者更簡潔且不需要 Queue。記為 guided debugging / completion，非完全無提示獨立完成。
+- #901 Online Stock Span（2026-11-27）：AC，提示引導完成；理解 stack 儲存 (price, span)，遇到小於或等於當前價格時 pop 並吸收其 span，再 push (price, span)。記為 guided completion / solution understood，不視為完全獨立完成。
+- #200 Number of Islands（2026-12-02）：AC（使用者回報全部測資通過），guided completion。以雙層 for 找未探索陸地，發現新島時 island += 1；Queue BFS 探索上下左右相連陸地，入隊時將 grid 標記為 `"0"` 避免重複加入；使用 `collections.deque` / `popleft()`、四方向偏移 `(dx,dy)` 計算 `(nx,ny)` 並檢查邊界。經逐步提問建立架構，使用者自行完成程式並通過全部測資。
+- #994 Rotting Oranges（2026-11-30）：AC（307/307），逐步引導完成。理解 Multi-source BFS、Queue/FIFO、二維座標、四方向、boundary check、感染狀態 (1→2)、fresh count、分層輪次（size=len(queue)）、時間計數、不可達判斷。採用 time=-1、while queue、每輪結束 time+=1、最後 fresh==0 return time else -1 的寫法通過。guided completion，非 independent solve。認識 collections.deque：append / popleft；理解 deque 對 Queue 前端操作效率優於 list pop(0)，本題實作仍使用 list。
 
 ### 複習與教學原則
 - 待複習佇列只由使用者明確指定；不自行添加。
@@ -38,7 +46,7 @@
 - AC不代表能完全無提示重現；重要能力註明獨立／提示後／解答後理解。
 
 ### 下一步
-- LeetCode：下次安排適合的新題，先不重做 #994；BFS/Queue概念可在後續新題自然使用。review 只依使用者明確指定的佇列。
+- LeetCode：下次從一題新的題目開始；#200、#463 不立即重做，#994 亦已完成。可延續 Grid / BFS / Queue 概念，但新題不必刻意限定 BFS。複習佇列只依使用者明確指定。
 
 ## Pandas / Data Analysis
 已學：
@@ -110,6 +118,13 @@
 - 今晚停止時程式仍未完成。下次從 #200 接續，先處理掃描遇到陸地的判斷、Queue 初始化與探索過程、visited／修改 grid 的方式，逐步引導；不記為 AC 或獨立完成。
 
 
+## Session Log（2026-12-02）
+- LeetCode #200 Number of Islands 完成並 AC；使用者確認全部測資通過。
+- 此題為 guided completion：經逐步提問與局部提示，使用者自行組合雙層掃描、島嶼計數、Queue BFS、四方向鄰居、邊界檢查，以及入隊時將陸地標記為 `"0"` 避免重複探索。
+- 核心理解：只有外層掃描遇到尚未探索的陸地時才增加島嶼數；BFS 找到的相鄰陸地屬於同一座島，不增加計數。
+- 下次起點：LeetCode 接續新題，不立即重寫 #200；可在後續題目自然延續 Grid / BFS / Queue 概念。複習仍只依使用者明確指定。
+
+
 ## Session Log（2026-12-03）
 - LeetCode #463 Island Perimeter 完成並 AC；使用者提交後確認 5834 / 5834 測資通過。
 - 使用者自行建立 Queue + BFS 架構：先掃描 Grid 將所有陸地座標加入 deque，再逐一取出並檢查四方向；鄰居為水或超出邊界時周長加一，鄰居為陸地則不增加。
@@ -117,10 +132,3 @@
 - 複雜度理解：Queue + BFS 與雙層 for 直接計算皆為 O(mn) 時間；BFS 額外有 Queue 操作與座標儲存成本，因此漸進複雜度相同仍可能有不同實際 Runtime。直接遍歷更簡潔且不需要 Queue。
 - 此題記錄為提示修正後完成（guided debugging / completion），非完全無提示獨立完成。
 - 下次起點：LeetCode 接續新題，不立即重寫 #463；複習仍只依使用者明確指定。
-
-
-## Session Log（2026-12-02）
-- LeetCode #200 Number of Islands 完成並 AC；使用者確認全部測資通過。
-- 此題為 guided completion：經逐步提問與局部提示，使用者自行組合雙層掃描、島嶼計數、Queue BFS、四方向鄰居、邊界檢查，以及入隊時將陸地標記為 `"0"` 避免重複探索。
-- 核心理解：只有外層掃描遇到尚未探索的陸地時才增加島嶼數；BFS 找到的相鄰陸地屬於同一座島，不增加計數。
-- 下次起點：LeetCode 接續新題，不立即重寫 #200；可在後續題目自然延續 Grid / BFS / Queue 概念。複習仍只依使用者明確指定。
