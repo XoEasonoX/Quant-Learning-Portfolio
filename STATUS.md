@@ -132,3 +132,14 @@
 - 複雜度理解：Queue + BFS 與雙層 for 直接計算皆為 O(mn) 時間；BFS 額外有 Queue 操作與座標儲存成本，因此漸進複雜度相同仍可能有不同實際 Runtime。直接遍歷更簡潔且不需要 Queue。
 - 此題記錄為提示修正後完成（guided debugging / completion），非完全無提示獨立完成。
 - 下次起點：LeetCode 接續新題，不立即重寫 #463；複習仍只依使用者明確指定。
+
+
+## Session Log（2026-12-03，Pandas）
+- 接續 Pandas / Data Analysis，進行策略績效分析概念整合，尚未實作完整 pipeline。
+- 複習 Portfolio Value：每日資產依序乘上 (1 + daily return)，使用 `cumprod()` 累積成長因子；理解複利與 `cumsum()` 的差別。
+- 複習 Annualized Volatility：`Return.std() * sqrt(252)`；理解在每日報酬獨立且波動特性穩定的假設下，變異數隨交易日數累加，因此標準差乘上 `sqrt(252)`。
+- 複習 Annualized Sharpe（此階段假設 rf=0）：`Return.mean() / Return.std() * sqrt(252)`；理解分子使用平均每日報酬，並能判斷在報酬相同時，波動率較低的策略 Sharpe 較高。
+- 複習 Drawdown：`Portfolio Value / Portfolio Value.cummax() - 1`；能計算資產 105,000 相對歷史高點 110,000 的回撤約 -4.55%。
+- 複習 MDD：`Drawdown.min()`，因回撤以負值表示，最負的值代表最嚴重回撤。
+- 本次以逐步提問方式複習概念；部分年化波動率的推導由提示補充。未宣稱已完成程式實作。
+- 下次起點：實作整合型 Pandas Strategy Performance Analysis pipeline，輸入每日 Return，自動計算 Portfolio Value、Annualized Volatility、Annualized Sharpe（rf=0）、Drawdown 與 MDD；沿用已學方法，不重新從頭教學。
