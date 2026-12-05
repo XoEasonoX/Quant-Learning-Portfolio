@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-04**
+**最後更新：2026-12-05**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -18,15 +18,15 @@
 6. Quant Finance：市場、投資組合理論、資產定價、風險、研究、Backtesting、Execution、Automated Trading。
 
 ## LeetCode
-### 目前狀態（2026-12-04）
-- 今日新增完成：#733 Flood Fill，AC（279/279）；#695 Max Area of Island，AC（728/728）。
-- 今日兩題均由使用者自行提交並通過；依對話中提供的程式碼與提交結果，記為自行完成。#733 使用 BFS 從指定座標擴散並在入隊時改色；#695 使用 BFS 掃描各島嶼並累計 area，最後更新 max_area。
+### 目前狀態（2026-12-05）
+- 今日新增完成：#841 Keys and Rooms，AC（70/70）。
+- #841 由逐步提示引導建立 BFS 架構並通過 AC（70/70）；使用者理解 Queue、visited set、取出房間後將新鑰匙加入 visited 並入隊，最後比較 visited 數量與房間總數。記為 guided completion，不記為完全獨立完成。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
-- 下一次 LeetCode：不立即重做今日兩題；可開始接觸 DFS 或其他資料結構／演算法，不必繼續限定 Grid BFS。複習只依使用者明確指定。
+- 下一次 LeetCode：可開始接觸 DFS，並對照 BFS 的 Queue 與 DFS 的 Stack；不立即重做 #841。複習只依使用者明確指定。
 
 
 ### 已確認 AC
-#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695。
+#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695, #841。
 
 ### 重要概念 / 近期題目
 - #496 Next Greater Element I：Monotonic Stack；遇到更大元素時 pop 並建立對應，未解者為 -1。
@@ -38,6 +38,7 @@
 - #257：路徑累積與 leaf result；spaced review 只依使用者明確指定安排。
 - #733 Flood Fill（2026-12-04）：AC（279/279），使用者自行完成。使用 BFS 從 `(sr, sc)` 開始，先保存原始顏色 `water = image[sr][sc]`；若起點顏色已等於目標色則直接回傳；起點與符合原始顏色的鄰居均在入隊時改成目標色，避免重複加入；使用 deque / popleft 與四方向、邊界檢查。時間 O(mn)，最壞空間 O(mn)。
 - #695 Max Area of Island（2026-12-04）：AC（728/728），使用者自行完成。雙層 for 掃描未探索陸地，開啟新島時將起點入隊並標記為 0，area=1；BFS 四方向探索相鄰陸地，入隊時即標記為 0 並 area += 1；每座島探索完成後以 `max_area = max(area, max_area)` 更新答案。時間 O(mn)，最壞空間 O(mn)。
+- #841 Keys and Rooms（2026-12-05）：AC（70/70），逐步提示引導完成（guided completion）。使用 BFS：`queue = deque([0])`、`visited = {0}`；`while queue` 時取出目前房間 `room = queue.popleft()`，遍歷 `rooms[room]` 中的鑰匙；若 `key not in visited`，先 `visited.add(key)` 再 `queue.append(key)`，以避免重複探索。Queue 清空代表所有可到達房間已探索完畢；最後以 `len(visited) == len(rooms)` 判斷是否能到達全部房間。使用者曾嘗試以 set 記錄鑰匙，經引導理解 set 儲存整數房間編號、`add()`、membership、BFS 停止條件與最終可達性判斷。時間 O(V+E)，空間 O(V)。
 - #463 Island Perimeter（2026-12-03）：AC（5834/5834），提示修正後完成。使用者自行組合 Queue + BFS：先掃描 Grid 將所有陸地座標加入 deque，再逐一檢查四方向；鄰居為水或超出邊界時周長 +1，鄰居為陸地不增加。修正 `leftpop()` 為 `popleft()`，並將字串比較改為整數 `1/0`。Queue + BFS 與雙層 for 直接計算皆為 O(mn)；後者更簡潔且不需要 Queue。記為 guided debugging / completion，非完全無提示獨立完成。
 - #901 Online Stock Span（2026-11-27）：AC，提示引導完成；理解 stack 儲存 (price, span)，遇到小於或等於當前價格時 pop 並吸收其 span，再 push (price, span)。記為 guided completion / solution understood，不視為完全獨立完成。
 - #200 Number of Islands（2026-12-02）：AC（使用者回報全部測資通過），guided completion。以雙層 for 找未探索陸地，發現新島時 island += 1；Queue BFS 探索上下左右相連陸地，入隊時將 grid 標記為 `"0"` 避免重複加入；使用 `collections.deque` / `popleft()`、四方向偏移 `(dx,dy)` 計算 `(nx,ny)` 並檢查邊界。經逐步提問建立架構，使用者自行完成程式並通過全部測資。
@@ -50,7 +51,7 @@
 - AC不代表能完全無提示重現；重要能力註明獨立／提示後／解答後理解。
 
 ### 下一步
-- LeetCode：下次可開始接觸 DFS 或其他資料結構／演算法，不立即重做 #733、#695；不必刻意繼續限定 Grid BFS。複習佇列只依使用者明確指定。
+- LeetCode：下次開始接觸 DFS，對照 BFS 的 Queue 與 DFS 的 Stack；不立即重做 #841。複習佇列只依使用者明確指定。
 
 ## Pandas / Data Analysis
 已學：
@@ -155,3 +156,12 @@
 - 兩題時間複雜度均為 O(mn)，最壞額外 Queue 空間 O(mn)。
 - 今日先選擇 LeetCode，未進行原先預定的 Pandas Strategy Performance Analysis pipeline 實作；Pandas 整合練習仍未完成。
 - 下次起點：LeetCode 可轉向 DFS 或其他資料結構／演算法，不立即重做 #733、#695；Pandas 若接續，從整合型 Strategy Performance Analysis pipeline 開始。複習題只依使用者明確指定。
+
+
+## Session Log（2026-12-05）
+- LeetCode #841 Keys and Rooms 完成並 AC（70/70）。
+- 使用者在逐步提示下從 set 的初始化與 `add()` 開始，建立 BFS：Queue 從房間 0 出發，`visited` 記錄已發現／可進入的房間；取出房間後將未訪問的鑰匙編號加入 visited 並入隊。
+- 理解 `while queue` 是「仍有待探索房間」的條件；Queue 清空代表所有可到達房間均已探索，最後比較 `len(visited)` 與 `len(rooms)` 判斷是否所有房間可達。
+- 記為 guided completion，不記為完全獨立完成。AC 截圖顯示 70/70。
+- 今日學習到此結束；未進行 Pandas pipeline 或 MLCC exercise。
+- 下次起點：LeetCode 開始接觸 DFS，並比較 BFS Queue 與 DFS Stack；不立即重做 #841。Pandas 下一步仍為整合型 Strategy Performance Analysis pipeline；MLCC 從 `Load dependencies` cell 接續。複習仍只依使用者明確指定。
