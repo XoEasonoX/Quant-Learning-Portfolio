@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-05**
+**最後更新：2026-12-08**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -18,15 +18,15 @@
 6. Quant Finance：市場、投資組合理論、資產定價、風險、研究、Backtesting、Execution、Automated Trading。
 
 ## LeetCode
-### 目前狀態（2026-12-05）
-- 今日新增完成：#841 Keys and Rooms，AC（70/70）。
-- #841 由逐步提示引導建立 BFS 架構並通過 AC（70/70）；使用者理解 Queue、visited set、取出房間後將新鑰匙加入 visited 並入隊，最後比較 visited 數量與房間總數。記為 guided completion，不記為完全獨立完成。
+### 目前狀態（2026-12-08）
+- 今日新增完成：#547 Number of Provinces，AC（114/114）。
+- #547 先由使用者獨立設計 BFS 並 AC（114/114）；之後在提示下優化為 visited set，避免重複城市入隊，再次 AC。優化前 Runtime 112 ms（Beats 5.04%），優化後 4 ms（Beats 97.32%）；實際 Runtime 會受平台測試環境影響，不作為唯一效能判準。原始解法記為 independent solve；visited 優化記為 guided optimization。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
-- 下一次 LeetCode：可開始接觸 DFS，並對照 BFS 的 Queue 與 DFS 的 Stack；不立即重做 #841。複習只依使用者明確指定。
+- 下一次 LeetCode：開始接觸 Graph DFS，對照 BFS 的 Queue 與 DFS 的 Stack；#547 已完成，不再推薦。從已確認 AC 清單排除所有完成題後再選新題。複習只依使用者明確指定。
 
 
 ### 已確認 AC
-#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695, #841。
+#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695, #841, #547。
 
 ### 重要概念 / 近期題目
 - #496 Next Greater Element I：Monotonic Stack；遇到更大元素時 pop 並建立對應，未解者為 -1。
@@ -39,6 +39,8 @@
 - #733 Flood Fill（2026-12-04）：AC（279/279），使用者自行完成。使用 BFS 從 `(sr, sc)` 開始，先保存原始顏色 `water = image[sr][sc]`；若起點顏色已等於目標色則直接回傳；起點與符合原始顏色的鄰居均在入隊時改成目標色，避免重複加入；使用 deque / popleft 與四方向、邊界檢查。時間 O(mn)，最壞空間 O(mn)。
 - #695 Max Area of Island（2026-12-04）：AC（728/728），使用者自行完成。雙層 for 掃描未探索陸地，開啟新島時將起點入隊並標記為 0，area=1；BFS 四方向探索相鄰陸地，入隊時即標記為 0 並 area += 1；每座島探索完成後以 `max_area = max(area, max_area)` 更新答案。時間 O(mn)，最壞空間 O(mn)。
 - #841 Keys and Rooms（2026-12-05）：AC（70/70），逐步提示引導完成（guided completion）。使用 BFS：`queue = deque([0])`、`visited = {0}`；`while queue` 時取出目前房間 `room = queue.popleft()`，遍歷 `rooms[room]` 中的鑰匙；若 `key not in visited`，先 `visited.add(key)` 再 `queue.append(key)`，以避免重複探索。Queue 清空代表所有可到達房間已探索完畢；最後以 `len(visited) == len(rooms)` 判斷是否能到達全部房間。使用者曾嘗試以 set 記錄鑰匙，經引導理解 set 儲存整數房間編號、`add()`、membership、BFS 停止條件與最終可達性判斷。時間 O(V+E)，空間 O(V)。
+- #547 Number of Provinces（2026-12-08）：AC（114/114）。使用者先獨立設計並提交 BFS，屬於 independent solve。原始程式在外層雙層迴圈遇到連線時將城市加入 Queue，之後 BFS 擴展連通城市；原始版本 Runtime 112 ms。接著在引導下優化：使用 `visited = set()`；外層 `for i in range(n)` 僅在 `i not in visited` 時 `num += 1`，並先 `visited.add(i)` 再入 Queue；BFS 中只有在 `isConnected[x][y] == 1 and y not in visited` 時才先標記 visited、再 enqueue。優化版本再次 AC，Runtime 4 ms（Beats 97.32%），Memory 12.7 MB。優化過程屬 guided optimization，與原始獨立解題分開記錄。時間 O(n²)（鄰接矩陣逐列掃描），額外空間 O(n)。
+- #547 Number of Provinces（2026-12-08）：AC（114/114）。使用者先獨立設計並提交 BFS，屬於 independent solve。原始程式在外層雙層迴圈遇到連線時將城市加入 Queue，之後 BFS 擴展連通城市；原始版本 Runtime 112 ms。接著在引導下優化：使用 `visited = set()`；外層 `for i in range(n)` 僅在 `i not in visited` 時 `num += 1`，並先 `visited.add(i)` 再入 Queue；BFS 中只有在 `isConnected[x][y] == 1 and y not in visited` 時才先標記 visited、再 enqueue。優化版本再次 AC，Runtime 4 ms（Beats 97.32%），Memory 12.7 MB。優化過程屬 guided optimization，與原始獨立解題分開記錄。時間 O(n²)（鄰接矩陣逐列掃描），額外空間 O(n)。
 - #463 Island Perimeter（2026-12-03）：AC（5834/5834），提示修正後完成。使用者自行組合 Queue + BFS：先掃描 Grid 將所有陸地座標加入 deque，再逐一檢查四方向；鄰居為水或超出邊界時周長 +1，鄰居為陸地不增加。修正 `leftpop()` 為 `popleft()`，並將字串比較改為整數 `1/0`。Queue + BFS 與雙層 for 直接計算皆為 O(mn)；後者更簡潔且不需要 Queue。記為 guided debugging / completion，非完全無提示獨立完成。
 - #901 Online Stock Span（2026-11-27）：AC，提示引導完成；理解 stack 儲存 (price, span)，遇到小於或等於當前價格時 pop 並吸收其 span，再 push (price, span)。記為 guided completion / solution understood，不視為完全獨立完成。
 - #200 Number of Islands（2026-12-02）：AC（使用者回報全部測資通過），guided completion。以雙層 for 找未探索陸地，發現新島時 island += 1；Queue BFS 探索上下左右相連陸地，入隊時將 grid 標記為 `"0"` 避免重複加入；使用 `collections.deque` / `popleft()`、四方向偏移 `(dx,dy)` 計算 `(nx,ny)` 並檢查邊界。經逐步提問建立架構，使用者自行完成程式並通過全部測資。
@@ -51,7 +53,7 @@
 - AC不代表能完全無提示重現；重要能力註明獨立／提示後／解答後理解。
 
 ### 下一步
-- LeetCode：下次開始接觸 DFS，對照 BFS 的 Queue 與 DFS 的 Stack；不立即重做 #841。複習佇列只依使用者明確指定。
+- LeetCode：下次開始接觸 Graph DFS，對照 BFS 的 Queue 與 DFS 的 Stack；#547 已完成，不再推薦。從已確認 AC 清單排除所有完成題後再選新題。複習佇列只依使用者明確指定。
 
 ## Pandas / Data Analysis
 已學：
@@ -165,3 +167,11 @@
 - 記為 guided completion，不記為完全獨立完成。AC 截圖顯示 70/70。
 - 今日學習到此結束；未進行 Pandas pipeline 或 MLCC exercise。
 - 下次起點：LeetCode 開始接觸 DFS，並比較 BFS Queue 與 DFS Stack；不立即重做 #841。Pandas 下一步仍為整合型 Strategy Performance Analysis pipeline；MLCC 從 `Load dependencies` cell 接續。複習仍只依使用者明確指定。
+
+
+## Session Log（2026-12-08）
+- LeetCode #547 Number of Provinces 完成並 AC（114/114）。使用者獨立設計 BFS 解法並首次通過，記為 independent solve。
+- 接著進行效能優化：辨識原始版本會重複將城市加入 Queue；在引導下改用 `visited` set，於入隊前標記城市，確保每個城市最多入隊一次，外層只對尚未訪問的城市增加 Province 計數。優化版本再次 AC，Runtime 從 112 ms 變為 4 ms（Beats 97.32%）。記為 guided optimization，不改變原始解題的 independent solve 評級。
+- 理解重點：連通分量計數、BFS 探索、visited-on-enqueue 防止重複入隊；鄰接矩陣使時間複雜度為 O(n²)，visited 與 Queue 額外空間 O(n)。提醒 Runtime 百分比會受測試環境影響。
+- 今日學習結束；未進行 Pandas Strategy Performance Analysis pipeline 或 MLCC notebook。
+- 下次起點：開始 Graph DFS，對照 BFS Queue 與 DFS Stack；挑選新題前必須排除已確認 AC 清單中的題目，#547 不再重複推薦。Pandas 下一步仍為整合型 Strategy Performance Analysis pipeline；MLCC 從 `Load dependencies` cell 接續。複習仍只依使用者明確指定。
