@@ -63,7 +63,9 @@
 - Sharpe Ratio（先用 rf=0）、Annualized Sharpe。
 - Drawdown / MDD：cummax peak、(Portfolio-peak)/peak、min drawdown，百分比格式化。
 
-**下一步：** 整合 Returns、Portfolio Value、Volatility、Sharpe、Drawdown、MDD，完成簡單策略績效分析。
+**目前進度（2026-12-08）：** 在逐步提示下重新串接每日 Return → Portfolio Value（`(1 + Return).cumprod()`）→ Annualized Volatility（`std() * sqrt(252)`）→ Sharpe（`mean() / std() * sqrt(252)`，暫假設 rf=0）→ Peak（`cummax()`）→ Drawdown → MDD（`min()`）。能辨認 `cumprod()`、`std()`、`mean()`、`cummax()`、`min()` 的用途；本次未確認完整程式執行結果，也尚未能獨立從原始股價資料完成 pipeline。此進度屬 guided practice，不記為 independent implementation。
+
+**下一步：** 從原始 Close 價格資料開始，建立 DataFrame、計算 `pct_change()` 得到 Daily Returns，再獨立整合 Portfolio Value、Annualized Volatility、Sharpe、Drawdown、MDD，最後輸出指標並繪製資產曲線與回撤曲線。沿用今天已複習的公式，不從頭重教。
 
 ## Google Machine Learning Crash Course (MLCC)
 已學：Intro、Linear Regression、MAE/MSE/RMSE、Gradient Descent、Hyperparameters、Gradient Descent interactive exercise。
@@ -182,3 +184,11 @@
 - 以 Python list 作為 Stack，理解 `pop()` 會取出最後加入的元素，符合 LIFO（Last In, First Out）；透過簡單圖的走訪追蹤 stack 與 visited 的變化。
 - 初步理解 DFS 使用 Stack（LIFO），BFS 使用 Queue（FIFO）。本次僅完成概念練習，尚未實作完整 DFS、尚未解新的 DFS LeetCode 題目；不可記為題目完成。
 - 下次起點：實作 Graph DFS，沿用本次 graph / Stack / visited 的概念，再選一題尚未 AC 的 DFS 題目練習。Pandas pipeline 與 MLCC 均未進行。
+
+
+## Session Log（2026-12-08，Pandas Strategy Performance Analysis）
+- 接續 Pandas 整合型策略績效分析。使用模擬 Daily Returns `[0.01, -0.005, 0.02, -0.01, 0.015]` 與初始資金 100,000，逐步引導回憶 `Portfolio Value = initial_capital * (1 + Return).cumprod()`。
+- 重新連結 Annualized Volatility：`Return.std() * sqrt(252)`；Sharpe（假設 rf=0）：`Return.mean() / Return.std() * sqrt(252)`；Peak：`Portfolio Value.cummax()`；Drawdown：`Portfolio Value / Peak - 1`；MDD：`Drawdown.min()`。
+- 使用者正確指出累積資產應使用 `cumprod()` 的概念，並回答 MDD=-0.25 代表曾從歷史高點下跌 25%。本次為逐步提示下的公式與程式片段練習，尚未驗證完整程式成功執行，也尚未完成從原始 Close 價格資料自行建立整個 pipeline；不可記為獨立實作完成。
+- 已釐清下一階段的實作定義：由原始股價資料開始，計算 `pct_change()`、Portfolio Value、Volatility、Sharpe、Drawdown、MDD，最後輸出績效報告與資產／回撤曲線。
+- 下次 Pandas 起點：提供 Close 價格資料，讓使用者自行建立 DataFrame 並用 `pct_change()` 計算報酬率；再逐步完成完整分析流程，提示以引導為主，不直接貼整份答案。
