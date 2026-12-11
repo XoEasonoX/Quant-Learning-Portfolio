@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-08**
+**最後更新：2026-12-11**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -22,7 +22,7 @@
 - 今日新增完成：#547 Number of Provinces，AC（114/114）。
 - #547 先由使用者獨立設計 BFS 並 AC（114/114）；之後在提示下優化為 visited set，避免重複城市入隊，再次 AC。優化前 Runtime 112 ms（Beats 5.04%），優化後 4 ms（Beats 97.32%）；實際 Runtime 會受平台測試環境影響，不作為唯一效能判準。原始解法記為 independent solve；visited 優化記為 guided optimization。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
-- 下一次 LeetCode：開始接觸 Graph DFS，對照 BFS 的 Queue 與 DFS 的 Stack；#547 已完成，不再推薦。從已確認 AC 清單排除所有完成題後再選新題。複習只依使用者明確指定。
+- 下一次 LeetCode：接續 #1971 Find if Path Exists in Graph（尚未完成／AC）。從使用者原始程式開始，先理解固定次數掃描 edges 為何會漏掉稍後才連通的邊，再逐步改成 adjacency list + Stack DFS；不直接貼完整答案，一次一個問題。
 
 
 ### 已確認 AC
@@ -53,7 +53,7 @@
 - AC不代表能完全無提示重現；重要能力註明獨立／提示後／解答後理解。
 
 ### 下一步
-- LeetCode：已初步理解 DFS 使用 Stack（LIFO）及 BFS 使用 Queue（FIFO）的差異；下次從實作 Graph DFS 開始，並用一題未完成的新題練習。挑題前排除已確認 AC 清單；#547 不再推薦。複習佇列只依使用者明確指定。
+- LeetCode：#1971 Find if Path Exists in Graph 尚未完成／AC。下次從使用者原本的兩輪 for + visited 寫法接續，說明漏邊原因，逐步建立 adjacency list，再實作 Stack + while stack 的 DFS。
 
 ## Pandas / Data Analysis
 已學：
@@ -192,3 +192,11 @@
 - 使用者正確指出累積資產應使用 `cumprod()` 的概念，並回答 MDD=-0.25 代表曾從歷史高點下跌 25%。本次為逐步提示下的公式與程式片段練習，尚未驗證完整程式成功執行，也尚未完成從原始 Close 價格資料自行建立整個 pipeline；不可記為獨立實作完成。
 - 已釐清下一階段的實作定義：由原始股價資料開始，計算 `pct_change()`、Portfolio Value、Volatility、Sharpe、Drawdown、MDD，最後輸出績效報告與資產／回撤曲線。
 - 下次 Pandas 起點：提供 Close 價格資料，讓使用者自行建立 DataFrame 並用 `pct_change()` 計算報酬率；再逐步完成完整分析流程，提示以引導為主，不直接貼整份答案。
+
+
+## Session Log（2026-12-11，LeetCode）
+- 今日開始 #1971 Find if Path Exists in Graph（Easy），未完成／未 AC。
+- 使用者嘗試以兩輪 for 掃描 edges，從 source 的直接鄰邊開始擴張 visited；此寫法會漏掉在後續才與已訪問節點連通的 edge，因為前面掃過後不會回頭重查。
+- 使用者表示今天先放棄。未完成 DFS 實作，未視為掌握或完成。
+- 下次起點：從使用者原本的 #1971 程式出發，逐步理解為何固定掃描會漏邊，再建立 adjacency list，使用 Stack + `while stack` 持續探索 neighbors。不要直接提供完整答案；一次一個問題、逐步提示。
+- 本次未進行 Pandas / MLCC。
