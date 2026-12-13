@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-11**
+**最後更新：2026-12-13**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -18,7 +18,7 @@
 6. Quant Finance：市場、投資組合理論、資產定價、風險、研究、Backtesting、Execution、Automated Trading。
 
 ## LeetCode
-### 目前狀態（2026-12-08）
+### 目前狀態（2026-12-13）
 - 今日新增完成：#547 Number of Provinces，AC（114/114）。
 - #547 先由使用者獨立設計 BFS 並 AC（114/114）；之後在提示下優化為 visited set，避免重複城市入隊，再次 AC。優化前 Runtime 112 ms（Beats 5.04%），優化後 4 ms（Beats 97.32%）；實際 Runtime 會受平台測試環境影響，不作為唯一效能判準。原始解法記為 independent solve；visited 優化記為 guided optimization。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
@@ -199,4 +199,13 @@
 - 使用者嘗試以兩輪 for 掃描 edges，從 source 的直接鄰邊開始擴張 visited；此寫法會漏掉在後續才與已訪問節點連通的 edge，因為前面掃過後不會回頭重查。
 - 使用者表示今天先放棄。未完成 DFS 實作，未視為掌握或完成。
 - 下次起點：從使用者原本的 #1971 程式出發，逐步理解為何固定掃描會漏邊，再建立 adjacency list，使用 Stack + `while stack` 持續探索 neighbors。不要直接提供完整答案；一次一個問題、逐步提示。
+- 本次未進行 Pandas / MLCC。
+
+
+## Session Log（2026-12-13，LeetCode #1971）
+- 接續 #1971 Find if Path Exists in Graph。以小例子練習 adjacency list：確認 `graph[node]` 儲存該節點所有直接鄰居；無向圖每條 edge `[a, b]` 需同時加入 `graph[a].append(b)` 與 `graph[b].append(a)`。使用者曾將 `graph[1]` 的鄰居誤答為 `[0]`，經解釋後釐清應包含 `[0, 2]`。
+- 追蹤 Stack 操作：`stack=[0]` 時 `pop()` 取出 0；初步理解 Stack 的 LIFO。
+- 使用者要求查看完整解答，已提供 adjacency list + Stack DFS 參考實作。接著解釋 `visited` 的用途：Graph 可能有 cycle，若不標記已發現節點可能重複探索甚至無限循環；在入 Stack 前先 `visited.add(neighbor)`，避免同一節點重複入隊／入 Stack。
+- 使用者回饋「大概懂了」。本次屬於參考解答後的概念理解，尚未自行重寫、尚未 AC；不可記為 independent solve 或完成。
+- **下次起點：不看完整解答，讓使用者自行重寫 #1971 的四個部分：建立 adjacency list、初始化 stack/visited、`while stack` 取出 node、探索未訪問 neighbors。若卡住再逐步提示；完成後測試並確認 AC。**
 - 本次未進行 Pandas / MLCC。
