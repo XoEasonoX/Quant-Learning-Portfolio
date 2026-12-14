@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-13**
+**最後更新：2026-12-14**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -18,15 +18,16 @@
 6. Quant Finance：市場、投資組合理論、資產定價、風險、研究、Backtesting、Execution、Automated Trading。
 
 ## LeetCode
-### 目前狀態（2026-12-13）
-- 今日新增完成：#547 Number of Provinces，AC（114/114）。
+### 目前狀態（2026-12-14）
+- 最新完成：#1971 Find if Path Exists in Graph，AC（37/37）；屬於看過參考解答、理解後自行重寫並通過，記為 guided implementation after reference solution，不記為 independent solve。
+- 目前進行中：#797 All Paths From Source to Target（Medium），尚未完成／AC。今日建立 List slicing 與 backtracking 初步概念，尚未開始實作遞迴 DFS。
 - #547 先由使用者獨立設計 BFS 並 AC（114/114）；之後在提示下優化為 visited set，避免重複城市入隊，再次 AC。優化前 Runtime 112 ms（Beats 5.04%），優化後 4 ms（Beats 97.32%）；實際 Runtime 會受平台測試環境影響，不作為唯一效能判準。原始解法記為 independent solve；visited 優化記為 guided optimization。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
-- 下一次 LeetCode：接續 #1971 Find if Path Exists in Graph（尚未完成／AC）。從使用者原始程式開始，先理解固定次數掃描 edges 為何會漏掉稍後才連通的邊，再逐步改成 adjacency list + Stack DFS；不直接貼完整答案，一次一個問題。
+- 下一次 LeetCode：接續 #797 All Paths From Source to Target。從 `path.append(neighbor) → dfs(neighbor) → path.pop()` 的回溯順序開始，逐步建立遞迴 DFS，讓每個分支保有正確路徑；先讓使用者自行補出核心流程，不直接貼完整答案，一次一個問題。
 
 
 ### 已確認 AC
-#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695, #841, #547。
+#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695, #841, #547, #1971。
 
 ### 重要概念 / 近期題目
 - #496 Next Greater Element I：Monotonic Stack；遇到更大元素時 pop 並建立對應，未解者為 -1。
@@ -53,7 +54,7 @@
 - AC不代表能完全無提示重現；重要能力註明獨立／提示後／解答後理解。
 
 ### 下一步
-- LeetCode：#1971 Find if Path Exists in Graph 尚未完成／AC。下次從使用者原本的兩輪 for + visited 寫法接續，說明漏邊原因，逐步建立 adjacency list，再實作 Stack + while stack 的 DFS。
+- LeetCode：#797 All Paths From Source to Target 尚未完成／AC。下次從 backtracking 的遞迴順序與路徑狀態管理開始，完成 DFS 枚舉所有路徑。
 
 ## Pandas / Data Analysis
 已學：
@@ -208,4 +209,14 @@
 - 使用者要求查看完整解答，已提供 adjacency list + Stack DFS 參考實作。接著解釋 `visited` 的用途：Graph 可能有 cycle，若不標記已發現節點可能重複探索甚至無限循環；在入 Stack 前先 `visited.add(neighbor)`，避免同一節點重複入隊／入 Stack。
 - 使用者回饋「大概懂了」。本次屬於參考解答後的概念理解，尚未自行重寫、尚未 AC；不可記為 independent solve 或完成。
 - **下次起點：不看完整解答，讓使用者自行重寫 #1971 的四個部分：建立 adjacency list、初始化 stack/visited、`while stack` 取出 node、探索未訪問 neighbors。若卡住再逐步提示；完成後測試並確認 AC。**
+- 本次未進行 Pandas / MLCC。
+
+
+## Session Log（2026-12-14，LeetCode #1971 / #797）
+- #1971 Find if Path Exists in Graph：使用者自行重寫 adjacency list + Stack DFS，提交後 AC（37/37）。因前次已看過完整參考解答並理解其架構，本次記為「參考解答後自行重寫並通過（guided implementation after reference solution）」，不記為完全獨立解題。核心包含無向圖 adjacency list、Stack、visited，並在 push 前標記節點。
+- 開始 #797 All Paths From Source to Target（Medium），尚未完成／AC。初稿中釐清終點條件應為 `node == len(graph) - 1`，且輸入 `graph` 本身就是 adjacency list，應使用 `for neighbor in graph[node]`。
+- 學習 List slicing：`b = a[:]` 會建立新的 list（淺複製），因此修改 b 不會改動 a；使用者正確回答範例中 a 仍為 `[1, 2, 3]`。理解 `result.append(path[:])` 可保存當下路徑快照，避免後續修改同一個 path 影響已保存結果。
+- 初步學習 backtracking：`path.append(neighbor)` 選擇分支、遞迴探索、`path.pop()` 撤銷選擇並回到上一個狀態。使用者能口頭指出「回溯再繼續」，但尚未將概念寫成程式。
+- 今日停止時 #797 尚未實作遞迴 DFS，不能記為完成或掌握。未 AC。
+- **下次起點：接續 #797，先用小圖追蹤遞迴 DFS 的 path 變化，再由使用者自行寫出 append → dfs → pop 的 backtracking 架構，最後處理終點與 result snapshot。不要重新教 #1971，也不要直接貼整份 #797 解答。**
 - 本次未進行 Pandas / MLCC。
