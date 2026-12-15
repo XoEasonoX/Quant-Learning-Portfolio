@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-14**
+**最後更新：2026-12-15**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -20,14 +20,15 @@
 ## LeetCode
 ### 目前狀態（2026-12-14）
 - 最新完成：#1971 Find if Path Exists in Graph，AC（37/37）；屬於看過參考解答、理解後自行重寫並通過，記為 guided implementation after reference solution，不記為 independent solve。
-- 目前進行中：#797 All Paths From Source to Target（Medium），尚未完成／AC。今日建立 List slicing 與 backtracking 初步概念，尚未開始實作遞迴 DFS。
+- 最新完成：#797 All Paths From Source to Target（Medium），AC（30/30）；在逐步教學、手動追蹤遞迴與回溯流程後，由使用者自行補出核心 `dfs(node)` 函式並通過。屬於 guided completion，不記為 independent solve。
+- 能理解 `path.append(neighbor) → dfs(neighbor) → path.pop()`、終點條件、`result.append(path[:])` 的用途；但使用者明確指出，若從空白編輯器開始，仍難以自行想到整體主程式架構與流程。這是目前主要待加強能力。
 - #547 先由使用者獨立設計 BFS 並 AC（114/114）；之後在提示下優化為 visited set，避免重複城市入隊，再次 AC。優化前 Runtime 112 ms（Beats 5.04%），優化後 4 ms（Beats 97.32%）；實際 Runtime 會受平台測試環境影響，不作為唯一效能判準。原始解法記為 independent solve；visited 優化記為 guided optimization。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
-- 下一次 LeetCode：接續 #797 All Paths From Source to Target。從 `path.append(neighbor) → dfs(neighbor) → path.pop()` 的回溯順序開始，逐步建立遞迴 DFS，讓每個分支保有正確路徑；先讓使用者自行補出核心流程，不直接貼完整答案，一次一個問題。
+- 下一次 LeetCode：不要立即重寫 #797。選擇一題尚未 AC 的新題，訓練「讀題 → 判斷是否適合 DFS / BFS / Backtracking → 從空白規劃主程式狀態與流程 → 寫出架構」；先讓使用者說明思路，再逐層提示，一次一個問題。重點不是背模板，而是建立從題意推導程式架構的能力。
 
 
 ### 已確認 AC
-#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695, #841, #547, #1971。
+#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695, #841, #547, #1971, #797。
 
 ### 重要概念 / 近期題目
 - #496 Next Greater Element I：Monotonic Stack；遇到更大元素時 pop 並建立對應，未解者為 -1。
@@ -220,3 +221,15 @@
 - 今日停止時 #797 尚未實作遞迴 DFS，不能記為完成或掌握。未 AC。
 - **下次起點：接續 #797，先用小圖追蹤遞迴 DFS 的 path 變化，再由使用者自行寫出 append → dfs → pop 的 backtracking 架構，最後處理終點與 result snapshot。不要重新教 #1971，也不要直接貼整份 #797 解答。**
 - 本次未進行 Pandas / MLCC。
+
+
+## Session Log（2026-12-15，LeetCode #797 / DFS Backtracking）
+- #797 All Paths From Source to Target 完成並 AC（30/30）。使用者在逐步引導與手動逐步追蹤後，自行補出核心遞迴函式：
+  `if node == len(graph) - 1: result.append(path[:]); return`
+  `for neighbor in graph[node]: path.append(neighbor); dfs(neighbor); path.pop()`
+  並搭配主程式初始化 `result = []`、`path = [0]`、呼叫 `dfs(0)`、回傳 `result`，成功通過測試。
+- 本題記為 guided completion，不記為 independent solve。使用者能大致理解執行流程與回溯，但明確表示無法確定自己能從空白獨立寫出主程式架構；尤其難以由題目直接想到整體流程。不可因 AC 就記為已能獨立設計。
+- 今日教學重點：用小圖 `[[1, 2], [3], [3], []]` 手動追蹤兩條路徑；理解遞迴返回後上一層 for loop 會繼續、`path.pop()` 撤銷選擇、`path[:]` 保存當下路徑副本。
+- 新增教學策略：接下來不只教會寫函式內部，更要訓練從題意推導整體程式架構。要求使用者先回答：問題要搜尋／計算什麼、狀態要記錄什麼、起點與停止條件、下一步選擇、探索方式（Queue / Stack / Recursion）、是否需要回溯；再逐步寫主程式。避免直接給模板或完整答案。
+- 今日學習到此結束。未進行 Pandas Strategy Performance Analysis pipeline 或 MLCC notebook。
+- **下次起點：挑選一題尚未 AC 的新題，不立即重寫 #797；先讓使用者從題意自行判斷演算法並設計主程式架構，再提供逐層提示。目標是提升 blank-page problem solving，而非單純複製 DFS 模板。**
