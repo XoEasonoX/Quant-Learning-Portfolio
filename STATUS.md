@@ -20,7 +20,8 @@
 ## LeetCode
 ### 目前狀態（2026-12-24）
 - 最新完成：#1971 Find if Path Exists in Graph，AC（37/37）；屬於看過參考解答、理解後自行重寫並通過，記為 guided implementation after reference solution，不記為 independent solve。
-- 最新完成：#797 All Paths From Source to Target（Medium），AC（30/30）；在逐步教學、手動追蹤遞迴與回溯流程後，由使用者自行補出核心 `dfs(node)` 函式並通過。屬於 guided completion，不記為 independent solve。\n- 目前進行中：#133 Clone Graph（Medium），尚未完成／AC。已理解要建立獨立的新圖、保留節點值與 neighbors 關係；使用 Dictionary 記錄「原始 Node 物件 → 複製 Node 物件」，先建立並記錄 clone，再遞迴處理 neighbors；遇到已複製節點直接回傳既有 clone，以處理環與避免重複建立。使用者能在逐步提示下組出主要 DFS 邏輯，但表示仍不熟悉，尚未從空白獨立重現。記為 guided learning，非完成。
+- 最新完成：#797 All Paths From Source to Target（Medium），AC（30/30）；在逐步教學、手動追蹤遞迴與回溯流程後，由使用者自行補出核心 `dfs(node)` 函式並通過。屬於 guided completion，不記為 independent solve。
+- 目前進行中：#133 Clone Graph（Medium），尚未完成／AC。已理解要建立獨立的新圖、保留節點值與 neighbors 關係；使用 Dictionary 記錄「原始 Node 物件 → 複製 Node 物件」，先建立並記錄 clone，再遞迴處理 neighbors；遇到已複製節點直接回傳既有 clone，以處理環與避免重複建立。使用者能在逐步提示下組出主要 DFS 邏輯，但表示仍不熟悉，尚未從空白獨立重現。記為 guided learning，非完成。
 - 能理解 `path.append(neighbor) → dfs(neighbor) → path.pop()`、終點條件、`result.append(path[:])` 的用途；但使用者明確指出，若從空白編輯器開始，仍難以自行想到整體主程式架構與流程。這是目前主要待加強能力。
 - #547 先由使用者獨立設計 BFS 並 AC（114/114）；之後在提示下優化為 visited set，避免重複城市入隊，再次 AC。優化前 Runtime 112 ms（Beats 5.04%），優化後 4 ms（Beats 97.32%）；實際 Runtime 會受平台測試環境影響，不作為唯一效能判準。原始解法記為 independent solve；visited 優化記為 guided optimization。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
