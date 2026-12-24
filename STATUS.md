@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-15**
+**最後更新：2026-12-24**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -18,13 +18,13 @@
 6. Quant Finance：市場、投資組合理論、資產定價、風險、研究、Backtesting、Execution、Automated Trading。
 
 ## LeetCode
-### 目前狀態（2026-12-14）
+### 目前狀態（2026-12-24）
 - 最新完成：#1971 Find if Path Exists in Graph，AC（37/37）；屬於看過參考解答、理解後自行重寫並通過，記為 guided implementation after reference solution，不記為 independent solve。
-- 最新完成：#797 All Paths From Source to Target（Medium），AC（30/30）；在逐步教學、手動追蹤遞迴與回溯流程後，由使用者自行補出核心 `dfs(node)` 函式並通過。屬於 guided completion，不記為 independent solve。
+- 最新完成：#797 All Paths From Source to Target（Medium），AC（30/30）；在逐步教學、手動追蹤遞迴與回溯流程後，由使用者自行補出核心 `dfs(node)` 函式並通過。屬於 guided completion，不記為 independent solve。\n- 目前進行中：#133 Clone Graph（Medium），尚未完成／AC。已理解要建立獨立的新圖、保留節點值與 neighbors 關係；使用 Dictionary 記錄「原始 Node 物件 → 複製 Node 物件」，先建立並記錄 clone，再遞迴處理 neighbors；遇到已複製節點直接回傳既有 clone，以處理環與避免重複建立。使用者能在逐步提示下組出主要 DFS 邏輯，但表示仍不熟悉，尚未從空白獨立重現。記為 guided learning，非完成。
 - 能理解 `path.append(neighbor) → dfs(neighbor) → path.pop()`、終點條件、`result.append(path[:])` 的用途；但使用者明確指出，若從空白編輯器開始，仍難以自行想到整體主程式架構與流程。這是目前主要待加強能力。
 - #547 先由使用者獨立設計 BFS 並 AC（114/114）；之後在提示下優化為 visited set，避免重複城市入隊，再次 AC。優化前 Runtime 112 ms（Beats 5.04%），優化後 4 ms（Beats 97.32%）；實際 Runtime 會受平台測試環境影響，不作為唯一效能判準。原始解法記為 independent solve；visited 優化記為 guided optimization。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
-- 下一次 LeetCode：不要立即重寫 #797。選擇一題尚未 AC 的新題，訓練「讀題 → 判斷是否適合 DFS / BFS / Backtracking → 從空白規劃主程式狀態與流程 → 寫出架構」；先讓使用者說明思路，再逐層提示，一次一個問題。重點不是背模板，而是建立從題意推導程式架構的能力。
+- 下一次 LeetCode：接續 #133 Clone Graph，不換新題。先不看解答，從空白重新推導：函式回傳什麼、Dictionary 的 key/value 為何是 Node 物件、DFS 的 base cases、建立 clone 並先記錄、遞迴複製 neighbors、回傳 clone；先手動追蹤 A↔B 的環，再由使用者自行重寫。使用者表示目前仍不熟，應重複練習建立理解，不要求立即獨立 AC。
 
 
 ### 已確認 AC
@@ -233,3 +233,14 @@
 - 新增教學策略：接下來不只教會寫函式內部，更要訓練從題意推導整體程式架構。要求使用者先回答：問題要搜尋／計算什麼、狀態要記錄什麼、起點與停止條件、下一步選擇、探索方式（Queue / Stack / Recursion）、是否需要回溯；再逐步寫主程式。避免直接給模板或完整答案。
 - 今日學習到此結束。未進行 Pandas Strategy Performance Analysis pipeline 或 MLCC notebook。
 - **下次起點：挑選一題尚未 AC 的新題，不立即重寫 #797；先讓使用者從題意自行判斷演算法並設計主程式架構，再提供逐層提示。目標是提升 blank-page problem solving，而非單純複製 DFS 模板。**
+
+
+## Session Log（2026-12-24，LeetCode #133 Clone Graph）
+- 開始 LeetCode #133 Clone Graph（Medium），尚未完成／AC。
+- 釐清題意：輸入一個 Node，回傳對應的全新複製 Node；複製後必須建立完全獨立的新 Graph，節點值與 neighbors 連接關係保持一致，不可讓新節點指向原始圖中的節點。
+- 理解 Node 物件與 `node.val` 不同；Dictionary 應記錄原始 Node 物件到複製 Node 物件的映射（`cloned[original_node] = clone_node`），不能只用 val 代表節點。
+- 逐步推導 DFS：若 node 為 None 回傳 None；若 node 已在 cloned，回傳既有複製品；否則建立 `Node(node.val)`，先記錄映射，再逐一走訪 `node.neighbors`，以 `clone.neighbors.append(dfs(neighbor))` 加入鄰居複製品，最後回傳 clone；外層回傳 `dfs(node)`。
+- 使用者能在逐步提示下選出共享 Dictionary、DFS 接收 Node、用 for 走訪 neighbors、遞迴呼叫 `dfs(neighbor)` 等正確方向，並理解遇到已複製鄰居要取回舊 clone。曾需要提示 Node 建構方式 `Node(node.val)`。
+- 使用者表示「大概懂了，但還是很不熟」。因此本題只記為 guided learning / partial understanding，未 AC、未能確認可獨立重現，不加入 AC 清單。
+- 今日學習結束；未進行 Pandas pipeline 或 MLCC。
+- **下次起點：繼續 #133 Clone Graph。先讓使用者不看程式口頭重建整體流程，再以 A↔B 的小圖手動追蹤 cloned Dictionary 與 neighbors；最後讓使用者從空白編輯器自行寫出完整程式。一次一個問題、逐步提示，不直接重貼完整解答。**
