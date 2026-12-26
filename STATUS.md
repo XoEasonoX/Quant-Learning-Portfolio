@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-24**
+**最後更新：2026-12-26**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -21,11 +21,11 @@
 ### 目前狀態（2026-12-24）
 - 最新完成：#1971 Find if Path Exists in Graph，AC（37/37）；屬於看過參考解答、理解後自行重寫並通過，記為 guided implementation after reference solution，不記為 independent solve。
 - 最新完成：#797 All Paths From Source to Target（Medium），AC（30/30）；在逐步教學、手動追蹤遞迴與回溯流程後，由使用者自行補出核心 `dfs(node)` 函式並通過。屬於 guided completion，不記為 independent solve。
-- 目前進行中：#133 Clone Graph（Medium），尚未完成／AC。已理解要建立獨立的新圖、保留節點值與 neighbors 關係；使用 Dictionary 記錄「原始 Node 物件 → 複製 Node 物件」，先建立並記錄 clone，再遞迴處理 neighbors；遇到已複製節點直接回傳既有 clone，以處理環與避免重複建立。使用者能在逐步提示下組出主要 DFS 邏輯，但表示仍不熟悉，尚未從空白獨立重現。記為 guided learning，非完成。
+- #133 Clone Graph（Medium）：2026-12-26 使用者確認 AC。經本次複習，已能口頭說明流程：先建立目前 Node 的 clone 並記錄原始 Node → clone；再遞迴處理 neighbors；若鄰居不在 Dictionary，遞迴建立複製品；若已存在，直接取出既有 clone 並連接到目前 clone 的 neighbors。已釐清 `node` 是原始物件、`cloned[node]` 是對應的複製物件，以及 `Node(node.val)` 是建立新 Node（不只是設定數值）。使用者能正確回答 Cycle A→B→C→A 遇到已複製 A 時應重用 A'。本次為 guided review / conceptual consolidation；尚未驗證能從空白獨立重寫，不記為 fully mastered 或 independent solve。
 - 能理解 `path.append(neighbor) → dfs(neighbor) → path.pop()`、終點條件、`result.append(path[:])` 的用途；但使用者明確指出，若從空白編輯器開始，仍難以自行想到整體主程式架構與流程。這是目前主要待加強能力。
 - #547 先由使用者獨立設計 BFS 並 AC（114/114）；之後在提示下優化為 visited set，避免重複城市入隊，再次 AC。優化前 Runtime 112 ms（Beats 5.04%），優化後 4 ms（Beats 97.32%）；實際 Runtime 會受平台測試環境影響，不作為唯一效能判準。原始解法記為 independent solve；visited 優化記為 guided optimization。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
-- 下一次 LeetCode：接續 #133 Clone Graph，不換新題。先不看解答，從空白重新推導：函式回傳什麼、Dictionary 的 key/value 為何是 Node 物件、DFS 的 base cases、建立 clone 並先記錄、遞迴複製 neighbors、回傳 clone；先手動追蹤 A↔B 的環，再由使用者自行重寫。使用者表示目前仍不熟，應重複練習建立理解，不要求立即獨立 AC。
+- 下一次 LeetCode：先不急著換新題。讓使用者不看答案，從空白重建 #133 Clone Graph，並解釋 `cloned[node]`、`return cloned[node]`、先記錄再遞迴的原因；若能穩定完成，再選一題新的 Graph / DFS 題。
 
 
 ### 已確認 AC
@@ -245,3 +245,14 @@
 - 使用者表示「大概懂了，但還是很不熟」。因此本題只記為 guided learning / partial understanding，未 AC、未能確認可獨立重現，不加入 AC 清單。
 - 今日學習結束；未進行 Pandas pipeline 或 MLCC。
 - **下次起點：繼續 #133 Clone Graph。先讓使用者不看程式口頭重建整體流程，再以 A↔B 的小圖手動追蹤 cloned Dictionary 與 neighbors；最後讓使用者從空白編輯器自行寫出完整程式。一次一個問題、逐步提示，不直接重貼完整解答。**
+
+
+## Session Log（2026-12-26，LeetCode #133 Clone Graph 複習）
+- 使用者回報 #133 Clone Graph 已 AC；本次沒有重新提交程式，而是針對理解不熟的部分進行概念複習。
+- 釐清 `clone = Node(node.val)` 不只是設定數值，而是呼叫 Node 建構函式建立一個全新的 Node 物件，並將原始節點的 val 作為新物件的初始值；新 Node 的 neighbors 預設為空 list。
+- 釐清 `cloned[node] = clone` 對應「原始 Node → 複製 Node」；`node` 是原始物件，`cloned[node]` 是已建立的複製物件。即使 A.val 與 A'.val 相同，`A is A'` 仍為 False。
+- 使用者曾分不清 `return node` 與 `return cloned[node]`；經說明後能正確回答 `cloned[A] = A'` 時，`cloned[node]` 取出的是 A'，不是原始 A。
+- 使用者能口頭整理整體流程：先建立並記錄目前 Node 的複製品，再找鄰居；鄰居未在 Dictionary 時遞迴建立複製品，已在 Dictionary 時重用既有複製品，並將它接入目前 clone 的 neighbors。對 A→B→C→A 的 Cycle，能正確選擇重用既有 A'，不重新建立。
+- 本次屬於 guided conceptual review / consolidation；沒有從空白重新實作，因此不能宣稱已能獨立重寫或完全掌握。#133 原 AC 狀態保留，不重複新增 AC 記錄。
+- 今日學習結束；未進行 Pandas pipeline 或 MLCC。
+- **下次起點：不立即換題。先讓使用者不看答案，從空白重建 #133 Clone Graph，並口頭解釋 Dictionary 映射、先記錄再遞迴、遇到已複製節點時回傳既有 clone 的原因。若能穩定完成，再進入新的 Graph / DFS 題目。**
