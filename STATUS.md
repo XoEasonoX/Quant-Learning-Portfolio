@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-26**
+**最後更新：2026-12-27**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -18,18 +18,18 @@
 6. Quant Finance：市場、投資組合理論、資產定價、風險、研究、Backtesting、Execution、Automated Trading。
 
 ## LeetCode
-### 目前狀態（2026-12-24）
+### 目前狀態（2026-12-27）
 - 最新完成：#1971 Find if Path Exists in Graph，AC（37/37）；屬於看過參考解答、理解後自行重寫並通過，記為 guided implementation after reference solution，不記為 independent solve。
 - 最新完成：#797 All Paths From Source to Target（Medium），AC（30/30）；在逐步教學、手動追蹤遞迴與回溯流程後，由使用者自行補出核心 `dfs(node)` 函式並通過。屬於 guided completion，不記為 independent solve。
-- #133 Clone Graph（Medium）：2026-12-26 使用者確認 AC。經本次複習，已能口頭說明流程：先建立目前 Node 的 clone 並記錄原始 Node → clone；再遞迴處理 neighbors；若鄰居不在 Dictionary，遞迴建立複製品；若已存在，直接取出既有 clone 並連接到目前 clone 的 neighbors。已釐清 `node` 是原始物件、`cloned[node]` 是對應的複製物件，以及 `Node(node.val)` 是建立新 Node（不只是設定數值）。使用者能正確回答 Cycle A→B→C→A 遇到已複製 A 時應重用 A'。本次為 guided review / conceptual consolidation；尚未驗證能從空白獨立重寫，不記為 fully mastered 或 independent solve。
+- #133 Clone Graph（Medium）：2026-12-26 原先已 AC；2026-12-27 使用者確認已從空白重新推導並重寫完整 DFS 解法，且再次 AC。程式使用 Dictionary 記錄原始 Node → clone Node，先建立並記錄 clone，再遞迴處理 neighbors；遇到已存在的原始 Node 時回傳既有 clone，以處理 cycle。已理解 `Node(node.val)` 建立新 Node、`cloned[node]` 取回複製物件，以及 `Node` 類別／`__init__` 是題目提供的節點資料結構定義。此次記為「獨立重建並 AC（independent reconstruction after guided learning）」；保留先前 guided learning 的歷史，不宣稱所有 DFS 題型均已精熟。
 - 能理解 `path.append(neighbor) → dfs(neighbor) → path.pop()`、終點條件、`result.append(path[:])` 的用途；但使用者明確指出，若從空白編輯器開始，仍難以自行想到整體主程式架構與流程。這是目前主要待加強能力。
 - #547 先由使用者獨立設計 BFS 並 AC（114/114）；之後在提示下優化為 visited set，避免重複城市入隊，再次 AC。優化前 Runtime 112 ms（Beats 5.04%），優化後 4 ms（Beats 97.32%）；實際 Runtime 會受平台測試環境影響，不作為唯一效能判準。原始解法記為 independent solve；visited 優化記為 guided optimization。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
-- 下一次 LeetCode：先不急著換新題。讓使用者不看答案，從空白重建 #133 Clone Graph，並解釋 `cloned[node]`、`return cloned[node]`、先記錄再遞迴的原因；若能穩定完成，再選一題新的 Graph / DFS 題。
+- 下一次 LeetCode：#133 已完成從空白重建並 AC，不需再重做。接續選一題尚未 AC 的 Graph / DFS 題，先訓練使用者由題意推導整體架構，再逐步實作；一次一個問題，不直接給模板。
 
 
 ### 已確認 AC
-#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695, #841, #547, #1971, #797。
+#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695, #841, #547, #1971, #797, #133。
 
 ### 重要概念 / 近期題目
 - #496 Next Greater Element I：Monotonic Stack；遇到更大元素時 pop 並建立對應，未解者為 -1。
@@ -256,3 +256,11 @@
 - 本次屬於 guided conceptual review / consolidation；沒有從空白重新實作，因此不能宣稱已能獨立重寫或完全掌握。#133 原 AC 狀態保留，不重複新增 AC 記錄。
 - 今日學習結束；未進行 Pandas pipeline 或 MLCC。
 - **下次起點：不立即換題。先讓使用者不看答案，從空白重建 #133 Clone Graph，並口頭解釋 Dictionary 映射、先記錄再遞迴、遇到已複製節點時回傳既有 clone 的原因。若能穩定完成，再進入新的 Graph / DFS 題目。**
+
+
+## Session Log（2026-12-27，LeetCode #133 Clone Graph）
+- 使用者從空白重新推導並寫出 #133 Clone Graph 完整 DFS 程式，確認再次 AC。
+- 程式架構：建立共享 Dictionary `cloned = {}`；DFS 遇到 None 回傳；若原始 Node 已在 Dictionary，回傳對應 clone；否則建立 `Node(node.val)`，先存入 `cloned[node]`，再遞迴走訪 neighbors 並 append 各鄰居的複製品，最後回傳 clone。
+- 使用者詢問並理解題目開頭提供的 `Node` class 是資料結構定義，`__init__` 是建構子，`Node(node.val)` 會建立新的 Node 物件。
+- 本次由前次 guided learning 後，能不看答案自行重建並 AC，記為 independent reconstruction after guided learning；不代表所有 DFS 題型已完全精熟。
+- **下次起點：開始一題新的、尚未 AC 的 Graph / DFS 題。先由使用者讀題並自行說明要搜尋／計算什麼、需要記錄的狀態、起點與終止條件、下一步選擇及是否需要回溯，再逐步設計程式。不要重做 #133，也不要直接提供完整模板。**
