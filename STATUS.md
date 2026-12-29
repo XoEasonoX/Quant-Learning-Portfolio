@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-27**
+**最後更新：2026-12-29**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -18,14 +18,14 @@
 6. Quant Finance：市場、投資組合理論、資產定價、風險、研究、Backtesting、Execution、Automated Trading。
 
 ## LeetCode
-### 目前狀態（2026-12-27）
+### 目前狀態（2026-12-29）
 - 最新完成：#1971 Find if Path Exists in Graph，AC（37/37）；屬於看過參考解答、理解後自行重寫並通過，記為 guided implementation after reference solution，不記為 independent solve。
 - 最新完成：#797 All Paths From Source to Target（Medium），AC（30/30）；在逐步教學、手動追蹤遞迴與回溯流程後，由使用者自行補出核心 `dfs(node)` 函式並通過。屬於 guided completion，不記為 independent solve。
 - #133 Clone Graph（Medium）：2026-12-26 原先已 AC；2026-12-27 使用者確認已從空白重新推導並重寫完整 DFS 解法，且再次 AC。程式使用 Dictionary 記錄原始 Node → clone Node，先建立並記錄 clone，再遞迴處理 neighbors；遇到已存在的原始 Node 時回傳既有 clone，以處理 cycle。已理解 `Node(node.val)` 建立新 Node、`cloned[node]` 取回複製物件，以及 `Node` 類別／`__init__` 是題目提供的節點資料結構定義。此次記為「獨立重建並 AC（independent reconstruction after guided learning）」；保留先前 guided learning 的歷史，不宣稱所有 DFS 題型均已精熟。
 - 能理解 `path.append(neighbor) → dfs(neighbor) → path.pop()`、終點條件、`result.append(path[:])` 的用途；但使用者明確指出，若從空白編輯器開始，仍難以自行想到整體主程式架構與流程。這是目前主要待加強能力。
 - #547 先由使用者獨立設計 BFS 並 AC（114/114）；之後在提示下優化為 visited set，避免重複城市入隊，再次 AC。優化前 Runtime 112 ms（Beats 5.04%），優化後 4 ms（Beats 97.32%）；實際 Runtime 會受平台測試環境影響，不作為唯一效能判準。原始解法記為 independent solve；visited 優化記為 guided optimization。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
-- 下一次 LeetCode：#133 已完成從空白重建並 AC，不需再重做。接續選一題尚未 AC 的 Graph / DFS 題，先訓練使用者由題意推導整體架構，再逐步實作；一次一個問題，不直接給模板。
+- #399 Evaluate Division（Medium）：2026-12-29 開始，尚未完成／AC。已理解 equations 可轉成帶權重的 Graph：若 a/b=2，則 a→b 權重 2、b→a 權重 1/2；路徑權重連乘得到查詢結果。使用者逐步推導 DFS：node 是目前節點、target 是目標節點、visited 記錄已走訪節點、product 是沿途權重乘積；抵達 target 回傳 product；走訪鄰居前先加入 visited；遞迴時傳入 product * weight；若某分支回傳 -1.0，繼續嘗試其他鄰居，只有所有分支失敗才回傳 -1.0。今日尚未組合完整程式，亦未 AC。教學中曾將 DFS / BFS 選擇簡化為 DFS，但兩者其實都能解此題；後續可先沿用 DFS 讓使用者完成推導。下一次從完整 DFS 函式架構開始，由使用者自行組合 for、visited、遞迴呼叫與結果判斷，不直接貼完整模板。
 
 
 ### 已確認 AC
@@ -263,4 +263,13 @@
 - 程式架構：建立共享 Dictionary `cloned = {}`；DFS 遇到 None 回傳；若原始 Node 已在 Dictionary，回傳對應 clone；否則建立 `Node(node.val)`，先存入 `cloned[node]`，再遞迴走訪 neighbors 並 append 各鄰居的複製品，最後回傳 clone。
 - 使用者詢問並理解題目開頭提供的 `Node` class 是資料結構定義，`__init__` 是建構子，`Node(node.val)` 會建立新的 Node 物件。
 - 本次由前次 guided learning 後，能不看答案自行重建並 AC，記為 independent reconstruction after guided learning；不代表所有 DFS 題型已完全精熟。
-- **下次起點：開始一題新的、尚未 AC 的 Graph / DFS 題。先由使用者讀題並自行說明要搜尋／計算什麼、需要記錄的狀態、起點與終止條件、下一步選擇及是否需要回溯，再逐步設計程式。不要重做 #133，也不要直接提供完整模板。**
+- **下次起點：接續 #399 Evaluate Division。從已推導的 DFS 流程組合完整函式：Base Case、visited、遍歷鄰居、遞迴累積權重、分支失敗繼續搜尋、所有分支失敗回傳 -1.0；再整合 Graph 建構與 queries 測試，逐步引導，不直接貼完整解答。**
+
+
+## Session Log（2026-12-29，LeetCode #399 Evaluate Division）
+- 開始 #399 Evaluate Division（Medium），尚未完成／AC。
+- 以 equations 與 values 將變數關係轉成帶權重 Graph。例：a/b=2、b/c=3，則 a→b 權重 2、b→a 權重 1/2；b→c 權重 3、c→b 權重 1/3。從 a 到 c 沿途權重相乘得到 6，反向 c 到 a 得到 1/6。
+- 使用者理解 DFS 搜尋目標節點，並逐步推導函式參數：node 為目前節點、target 為目標節點、visited 為已走訪節點、product 為目前路徑累積的權重乘積。
+- 推導 DFS 核心：抵達 target 時回傳 product；探索鄰居前先加入 visited；沿邊遞迴時傳入 product * weight；若某一分支回傳 -1.0，代表該分支失敗，應繼續檢查其他鄰居；只有所有分支均失敗才回傳 -1.0。
+- 使用者能自行指出單一分支失敗不等於整體搜尋失敗，並將此概念與前面問題連結。今日以概念推導為主，尚未組合完整 DFS 程式，Graph 建構與 queries 主流程也未實作，不記為 AC 或獨立完成。
+- **下次起點：從 DFS 函式架構開始，由使用者自行組合 Base Case、visited、鄰居迴圈、遞迴累積權重、結果判斷與最終失敗回傳；再完成 Graph 建構與 queries 測試。一次一個問題，先讓使用者推導，不直接給完整模板。**
