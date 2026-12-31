@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-29**
+**最後更新：2026-12-31**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -19,17 +19,19 @@
 
 ## LeetCode
 ### 目前狀態（2026-12-29）
-- 最新完成：#1971 Find if Path Exists in Graph，AC（37/37）；屬於看過參考解答、理解後自行重寫並通過，記為 guided implementation after reference solution，不記為 independent solve。
+- 最新完成：#399 Evaluate Division（Medium），2026-12-31 AC（29/29）；使用者自行組合並提交 weighted graph + DFS + query processing。過程中逐步提示完成，記為 guided completion，不記為 independent solve。
+- #1971 Find if Path Exists in Graph，AC（37/37）；屬於看過參考解答、理解後自行重寫並通過，記為 guided implementation after reference solution，不記為 independent solve。
 - 最新完成：#797 All Paths From Source to Target（Medium），AC（30/30）；在逐步教學、手動追蹤遞迴與回溯流程後，由使用者自行補出核心 `dfs(node)` 函式並通過。屬於 guided completion，不記為 independent solve。
 - #133 Clone Graph（Medium）：2026-12-26 原先已 AC；2026-12-27 使用者確認已從空白重新推導並重寫完整 DFS 解法，且再次 AC。程式使用 Dictionary 記錄原始 Node → clone Node，先建立並記錄 clone，再遞迴處理 neighbors；遇到已存在的原始 Node 時回傳既有 clone，以處理 cycle。已理解 `Node(node.val)` 建立新 Node、`cloned[node]` 取回複製物件，以及 `Node` 類別／`__init__` 是題目提供的節點資料結構定義。此次記為「獨立重建並 AC（independent reconstruction after guided learning）」；保留先前 guided learning 的歷史，不宣稱所有 DFS 題型均已精熟。
 - 能理解 `path.append(neighbor) → dfs(neighbor) → path.pop()`、終點條件、`result.append(path[:])` 的用途；但使用者明確指出，若從空白編輯器開始，仍難以自行想到整體主程式架構與流程。這是目前主要待加強能力。
 - #547 先由使用者獨立設計 BFS 並 AC（114/114）；之後在提示下優化為 visited set，避免重複城市入隊，再次 AC。優化前 Runtime 112 ms（Beats 5.04%），優化後 4 ms（Beats 97.32%）；實際 Runtime 會受平台測試環境影響，不作為唯一效能判準。原始解法記為 independent solve；visited 優化記為 guided optimization。
 - 近期 Grid / BFS 練習：#200 Number of Islands、#463 Island Perimeter、#733 Flood Fill、#695 Max Area of Island 均已 AC；其中 #200 為 guided completion、#463 為提示修正後完成，#733 與 #695 為自行完成。
-- #399 Evaluate Division（Medium）：2026-12-29 開始，尚未完成／AC。已理解 equations 可轉成帶權重的 Graph：若 a/b=2，則 a→b 權重 2、b→a 權重 1/2；路徑權重連乘得到查詢結果。使用者逐步推導 DFS：node 是目前節點、target 是目標節點、visited 記錄已走訪節點、product 是沿途權重乘積；抵達 target 回傳 product；走訪鄰居前先加入 visited；遞迴時傳入 product * weight；若某分支回傳 -1.0，繼續嘗試其他鄰居，只有所有分支失敗才回傳 -1.0。今日尚未組合完整程式，亦未 AC。教學中曾將 DFS / BFS 選擇簡化為 DFS，但兩者其實都能解此題；後續可先沿用 DFS 讓使用者完成推導。下一次從完整 DFS 函式架構開始，由使用者自行組合 for、visited、遞迴呼叫與結果判斷，不直接貼完整模板。
+- #399 Evaluate Division（Medium）：2026-12-31 AC（29/29）。使用者在逐步提示下組合完整程式：`defaultdict(list)` 建立 weighted adjacency list；`zip(equations, values)` 同步配對方程與權重；建立雙向邊 `a→b: value`、`b→a: 1/value`；DFS 使用 `node, target, visited, product`，抵達 target 回傳 product，遍歷 `graph[node]`，對未訪問 neighbor 加入 visited 並以 `product * weight` 遞迴；找到非 -1.0 結果即回傳，所有分支失敗則回傳 -1.0；query 先檢查兩端變數是否存在於 graph，再以起點為 visited 初始值、product=1.0 呼叫 DFS。提交程式曾有 `query` / `queries` 變數名錯誤，修正後 AC。記為 guided completion，不記為 independent solve。使用者明確表示遇到新題目時不知道 DFS 函數內部要如何設計（選項 B），因此目前主要弱點是從題意獨立推導 DFS 參數、狀態、base case、遞迴步驟與回傳邏輯，而非完全不理解已教過的程式片段。
+- 本次進一步釐清 Graph DFS 的 `visited`：無向圖 A↔B 若不記錄已訪問節點，可能反覆 A→B→A；`visited` 用來避免重複探索／循環，不是答案紀錄。Tree DFS 與 Graph DFS 的差異曾短暫帶入 Path Sum 類型，但使用者指出想聚焦 Graph DFS，已回到 Graph DFS。
 
 
 ### 已確認 AC
-#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695, #841, #547, #1971, #797, #133。
+#1, #9, #13, #14, #19, #20, #21, #26, #27, #35, #49, #53, #69, #80, #83, #88, #121, #125, #136, #141, #142, #143, #155, #206, #217, #232, #234, #242, #268, #278, #283, #344, #347, #367, #448, #704, #739, #771, #876, #1903, #2425, #2427, #2586, #2683, #102, #104, #100, #226, #112, #572, #110, #543, #101, #617, #404, #257, #938, #700, #701, #653, #1047, #682, #496, #844, #901, #994, #200, #463, #733, #695, #841, #547, #1971, #797, #133, #399。
 
 ### 重要概念 / 近期題目
 - #496 Next Greater Element I：Monotonic Stack；遇到更大元素時 pop 並建立對應，未解者為 -1。
@@ -56,7 +58,7 @@
 - AC不代表能完全無提示重現；重要能力註明獨立／提示後／解答後理解。
 
 ### 下一步
-- LeetCode：#797 All Paths From Source to Target 尚未完成／AC。下次從 backtracking 的遞迴順序與路徑狀態管理開始，完成 DFS 枚舉所有路徑。
+- LeetCode：#399 已 AC，但 DFS 函數設計仍不熟。下一次從新的、尚未 AC 的 Graph DFS 題目開始；先讓使用者獨立說明 DFS 的任務、參數／狀態、base case、鄰居探索、遞迴呼叫與回傳值，再逐步實作。不要直接給模板，也不要重複 #399；重點是訓練遇到新題時從題意推導 DFS 函數的能力。
 
 ## Pandas / Data Analysis
 已學：
@@ -273,3 +275,13 @@
 - 推導 DFS 核心：抵達 target 時回傳 product；探索鄰居前先加入 visited；沿邊遞迴時傳入 product * weight；若某一分支回傳 -1.0，代表該分支失敗，應繼續檢查其他鄰居；只有所有分支均失敗才回傳 -1.0。
 - 使用者能自行指出單一分支失敗不等於整體搜尋失敗，並將此概念與前面問題連結。今日以概念推導為主，尚未組合完整 DFS 程式，Graph 建構與 queries 主流程也未實作，不記為 AC 或獨立完成。
 - **下次起點：從 DFS 函式架構開始，由使用者自行組合 Base Case、visited、鄰居迴圈、遞迴累積權重、結果判斷與最終失敗回傳；再完成 Graph 建構與 queries 測試。一次一個問題，先讓使用者推導，不直接給完整模板。**
+
+
+## Session Log（2026-12-31，LeetCode #399 / Graph DFS）
+- #399 Evaluate Division 完成並 AC（29/29）。使用者在逐步提問與提示下完成 weighted graph 建構、DFS 核心與 queries 處理；記為 guided completion，不記為 independent solve。
+- 使用者能逐步回答並寫出：`if node == target: return product`；`for neighbor, weight in graph[node]`；`if neighbor not in visited`；`visited.add(neighbor)`；遞迴 `dfs(neighbor, target, visited, product * weight)`；若遞迴結果不是 -1.0 就回傳，否則繼續其他鄰居；全部失敗回傳 -1.0。
+- Graph 建構使用 `defaultdict(list)`、`zip(equations, values)`，並建立正反向加權邊。Query 逐筆處理，先檢查兩端變數是否存在於 graph；初始 visited 為 `{query[0]}`、product 為 `1.0`。
+- 使用者明確指出遇到新題目時會想不出 DFS 函數內部怎麼設計（選項 B：知道用 DFS，但不知道函數裡面要寫什麼）。本次後段針對 Graph `visited` 的用途做概念補強：無向圖 A↔B 若不記錄已訪問節點，可能無限來回；`visited` 用來避免重複探索與循環。使用者表示已理解。
+- 教學曾短暫轉向 Tree DFS / Path Sum，使用者指出與 Graph 的關聯不清楚；已承認偏離目標並回到 Graph DFS。後續應聚焦 Graph DFS，不要混入 Tree DFS，除非使用者主動要求比較。
+- **下次起點：使用一題尚未 AC 的新 Graph DFS 題目，先只給題意，讓使用者自行推導 DFS 函數要負責的工作、需要的參數／狀態、base case、如何走訪 neighbors、遞迴時傳入什麼、何時回傳；一次一個問題，不先給程式模板。目標是改善 blank-page DFS function design，而非再重複 #399。**
+- 今日學習到此結束；Pandas pipeline 與 MLCC notebook 均未進行。
