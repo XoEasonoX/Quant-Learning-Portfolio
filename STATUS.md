@@ -1,6 +1,6 @@
 # 程式練習 — STATUS.md
 
-**最後更新：2026-12-31**
+**最後更新：2027-01-01**
 
 本文件為學習交接單一權威來源。新對話先讀取 GitHub 最新版；使用者明確更新的進度優先。不要假設未確認內容完成。
 
@@ -283,5 +283,14 @@
 - Graph 建構使用 `defaultdict(list)`、`zip(equations, values)`，並建立正反向加權邊。Query 逐筆處理，先檢查兩端變數是否存在於 graph；初始 visited 為 `{query[0]}`、product 為 `1.0`。
 - 使用者明確指出遇到新題目時會想不出 DFS 函數內部怎麼設計（選項 B：知道用 DFS，但不知道函數裡面要寫什麼）。本次後段針對 Graph `visited` 的用途做概念補強：無向圖 A↔B 若不記錄已訪問節點，可能無限來回；`visited` 用來避免重複探索與循環。使用者表示已理解。
 - 教學曾短暫轉向 Tree DFS / Path Sum，使用者指出與 Graph 的關聯不清楚；已承認偏離目標並回到 Graph DFS。後續應聚焦 Graph DFS，不要混入 Tree DFS，除非使用者主動要求比較。
-- **下次起點：使用一題尚未 AC 的新 Graph DFS 題目，先只給題意，讓使用者自行推導 DFS 函數要負責的工作、需要的參數／狀態、base case、如何走訪 neighbors、遞迴時傳入什麼、何時回傳；一次一個問題，不先給程式模板。目標是改善 blank-page DFS function design，而非再重複 #399。**
+- **下次起點：先讓使用者從空白自行寫出 #690 Employee Importance 的 getImportance()；不先給模板或完整解答。逐步檢視 Employee lookup、DFS 遞迴、total 累加與 return。若卡住，一次只給一個提示。**
 - 今日學習到此結束；Pandas pipeline 與 MLCC notebook 均未進行。
+
+
+## Session Log（2027-01-01，LeetCode #690 Employee Importance）
+- 開始 #690 Employee Importance（Easy），目標為練習 Graph DFS 函式設計；本次只進行題意與資料結構分析，未寫出完整程式、未 AC。
+- 釐清題目提供的 Employee class：id、importance、subordinates；其中 subordinates 是 List[int]，內容為直屬下屬的 ID。employees 是 Employee 物件 list；員工 ID 不保證等於 list index。
+- 討論以 for employee in employees 遍歷，當 employee.id == employee_id 時回傳對應 Employee 物件。DFS 收到 ID 後先找到物件，累加 employee.importance，再逐一遍歷 employee.subordinates，遞迴計算各下屬的總重要性並加到 total，最後回傳 total。
+- 使用者已口頭理解：DFS 每走到一位員工就取得資料並加總，不是先把所有 ID 找完再一次加總。尚未實際完成完整實作，因此不能記為完成。
+- 使用者決定明天自己嘗試寫，有想法或卡點時再討論。
+- **下一次起點：先讓使用者從空白自行寫出 #690 getImportance()；不先給模板或完整解答。逐步檢視 Employee lookup、DFS 遞迴、total 累加與 return。若卡住，一次只給一個提示。**
